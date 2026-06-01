@@ -12,7 +12,8 @@ export default function Home() {
       <ProjectsSection />
       <ContactSection />
       <footer className="py-12 text-center text-sm text-ink/60">
-        © {new Date().getFullYear()} {siteContent.name} — {siteContent.footer}
+        © {new Date().getFullYear()} {siteContent.name.first}{" "}
+        {siteContent.name.last} — {siteContent.footer}
         {" · "}
         <a
           href={siteContent.links.github}

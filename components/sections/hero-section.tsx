@@ -1,15 +1,18 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { siteContent } from "@/lib/content";
-import { AuroraBackground } from "@/components/ui/aurora-background";
-import { GlassNav } from "@/components/ui/glass-nav";
 import { GradualTextReveal } from "@/components/ui/gradual-text-reveal";
+import { InteractiveAuroraBackground } from "@/components/ui/interactive-aurora-background";
+import { GlassNav } from "@/components/ui/glass-nav";
+import { siteContent } from "@/lib/content";
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pb-24 pt-32">
-      <AuroraBackground />
+    <section
+      id="hero"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pb-24 pt-32"
+    >
+      <InteractiveAuroraBackground />
       <GlassNav />
 
       <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
@@ -19,8 +22,13 @@ export function HeroSection() {
           className="mb-6 text-xs font-semibold uppercase tracking-[0.35em] text-ink/60"
         />
 
-        <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight text-ink sm:text-7xl md:text-8xl">
-          <GradualTextReveal text={siteContent.name} delay={0.25} />
+        <h1 className="font-display flex flex-col text-5xl font-bold leading-[0.95] tracking-tight text-ink sm:text-7xl md:text-8xl lg:text-9xl">
+          <span className="block">
+            <GradualTextReveal text={siteContent.name.first} delay={0.2} />
+          </span>
+          <span className="block">
+            <GradualTextReveal text={siteContent.name.last} delay={0.38} />
+          </span>
         </h1>
 
         <motion.p

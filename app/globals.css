@@ -27,6 +27,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+  background-color: var(--accent);
+  color: var(--ink);
+}
+
+::-moz-selection {
+  background-color: var(--accent);
+  color: var(--ink);
+}
+
 @layer utilities {
   .hardware-grid {
     background-image:

@@ -1,9 +1,38 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Award, Users } from "lucide-react";
 import { GradualTextReveal } from "@/components/ui/gradual-text-reveal";
 import { siteContent } from "@/lib/content";
 import { cn } from "@/lib/utils";
+
+function HighlightCard({
+  title,
+  description,
+  index,
+}: {
+  title: string;
+  description: string;
+  index: number;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{
+        delay: index * 0.08,
+        type: "spring",
+        stiffness: 200,
+        damping: 26,
+      }}
+      className="rounded-2xl border border-ink/8 bg-surface/50 p-6 backdrop-blur-sm"
+    >
+      <h4 className="font-display text-lg font-semibold text-ink">{title}</h4>
+      <p className="mt-2 text-sm leading-relaxed text-ink/65">{description}</p>
+    </motion.div>
+  );
+}
 
 export function AboutSection() {
   return (
@@ -61,7 +90,7 @@ export function AboutSection() {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.2, type: "spring", stiffness: 200, damping: 28 }}
+          transition={{ delay: 0.15, type: "spring", stiffness: 200, damping: 28 }}
           className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4"
         >
           {siteContent.about.stats.map((stat) => (
@@ -78,6 +107,46 @@ export function AboutSection() {
             </div>
           ))}
         </motion.div>
+
+        <div className="mt-20 grid gap-12 lg:grid-cols-2">
+          <div>
+            <div className="mb-6 flex items-center gap-2">
+              <Award className="h-5 w-5 text-highlight" strokeWidth={1.75} />
+              <h3 className="font-display text-xl font-semibold text-ink">
+                Awards
+              </h3>
+            </div>
+            <div className="grid gap-4">
+              {siteContent.about.awards.map((item, index) => (
+                <HighlightCard
+                  key={item.title}
+                  title={item.title}
+                  description={item.description}
+                  index={index}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-6 flex items-center gap-2">
+              <Users className="h-5 w-5 text-accent" strokeWidth={1.75} />
+              <h3 className="font-display text-xl font-semibold text-ink">
+                Participations
+              </h3>
+            </div>
+            <div className="grid gap-4">
+              {siteContent.about.participations.map((item, index) => (
+                <HighlightCard
+                  key={item.title}
+                  title={item.title}
+                  description={item.description}
+                  index={index}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
